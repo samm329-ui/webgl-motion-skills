@@ -24,6 +24,28 @@ No binary assets are committed. The generator produces them from your source ima
 
 ## Install
 
+### npm / npx (recommended)
+
+No global install needed — one terminal command:
+
+```bash
+npx origami-hero-system                     # all detected harnesses
+npx origami-hero-system --claude            # Claude Code only
+npx origami-hero-system --opencode --codex  # OpenCode and Codex CLI
+npx origami-hero-system --target ./my-agent/skills
+```
+
+Or install globally and use the `origami-hero-system` command directly:
+
+```bash
+npm install -g origami-hero-system
+origami-hero-system --list
+```
+
+Run `npx origami-hero-system --help` for all options. The CLI copies the skill folder into each harness's skills directory; restart the agent afterwards.
+
+### Manual / without Node
+
 The skill is a plain folder containing `SKILL.md` with standard `name` / `description` frontmatter, so it works with any coding agent or harness that discovers skills from a directory. Copy `skills/origami-hero-system` into that harness's skills directory.
 
 | Harness | Skills directory |

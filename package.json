@@ -1,0 +1,37 @@
+{
+  "name": "origami-hero-system",
+  "version": "1.0.0",
+  "description": "Harness-neutral WebGL particle hero skill for coding agents. Installs the origami-hero-system skill into OpenCode, Claude Code, Codex CLI, or a custom skills directory.",
+  "bin": {
+    "origami-hero-system": "bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node bin/cli.js --list"
+  },
+  "keywords": [
+    "skill",
+    "webgl",
+    "particle",
+    "nextjs",
+    "react",
+    "hero",
+    "animation",
+    "coding-agent"
+  ],
+  "license": "MIT",
+  "author": "samm329-ui",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/samm329-ui/webgl-motion-skills.git"
+  },
+  "homepage": "https://github.com/samm329-ui/webgl-motion-skills#readme",
+  "engines": {
+    "node": ">=18"
+  }
+}
