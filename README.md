@@ -1,32 +1,39 @@
-# WebGL Motion Skills
+<div align="center">
 
-A small, harness-neutral skill library for building premium animated landing pages. The first skill, **`origami-hero-system`**, reconstructs any supplied artwork as a WebGL particle sculpture inside a device frame, wrapped in a layered vector mandala, driven by one shared animation clock.
+<img src="docs/preview.png" alt="Origami Hero System — a WebGL particle sculpture inside a device frame, wrapped in a layered mandala" width="100%" />
 
-It is the distilled, reusable version of a production Next.js front end: particle assembly, mask-protected cursor interaction, nine-layer mandala deployment, seamless section dissolves, deliberate desktop/tablet/mobile compositions, reduced-motion support and a hardened hydration path. Swap the artwork, palette, fonts and copy — keep the architecture and motion.
+# Origami Hero System
 
-## Contents
+**Turn any artwork into a living WebGL hero. One skill. Any coding agent.**
 
-```
-webgl-motion-skills/
-├── skills/
-│   └── origami-hero-system/
-│       ├── SKILL.md              # the recipe: architecture, workflow, rules, QA
-│       └── templates/            # verbatim reference implementation
-│           ├── app/              # components, globals.css, layout, page, header, footer
-│           └── scripts/          # image → particles/mask/occluder generator + CDP screenshot
-├── install.ps1                   # Windows installer
-├── install.sh                    # macOS/Linux installer
-├── LICENSE                       # MIT
-└── README.md
-```
+[![License: MIT](https://img.shields.io/badge/License-MIT-crimson.svg)](LICENSE)
+[![Install](https://img.shields.io/badge/install-npx%20github-2ea44f.svg)](#install)
+[![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19-61dafb.svg)](https://react.dev)
+[![Tailwind](https://img.shields.io/badge/Tailwind-v4-38bdf8.svg)](https://tailwindcss.com)
+[![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](#works-everywhere)
+[![Agents](https://img.shields.io/badge/agents-10%2B-orange.svg)](#works-everywhere)
+[![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 
-No binary assets are committed. The generator produces them from your source image.
+</div>
 
-## Install
+A production-grade, harness-neutral coding-agent skill distilled from a real landing page rebuild. Drop in a source image, change the palette and copy, and get the **same premium motion system** — particle assembly, a nine-layer mandala, a device-frame reveal, seamless section dissolves and a hardened hydration path — without rebuilding the architecture.
 
-### npx from GitHub (recommended — no npm account needed)
+## ✨ What makes it different
 
-One terminal command, straight from this repository:
+- **One clock, zero jank** — a single `requestAnimationFrame` publisher drives the particles, mandala, navigation and copy. No React state per frame, no layout reads inside the loop, and a ~10fps idle after settling.
+- **Any artwork** — a Python pipeline turns one image into a particle binary, a silhouette mask and an occluder, all aligned to the same WebGL stage.
+- **Mask-protected interaction** — cursor repulsion is blocked inside the figure's silhouette, so the sculpture never dissolves into noise.
+- **Nine independently unfolding rings** — each mandala layer deploys with its own spring and wakes into rotation partway through, on nested transform groups.
+- **Seamless by design** — exact-background dissolves, a left-to-right device wipe, tints that arrive with the card, and section bridges that hide every boundary.
+- **Responsive compositions** — deliberate layouts for ≥1400, 901–1400, 700–900, <700, <767 and <479px, including an accessible hamburger menu.
+- **Accessible and safe** — reduced-motion final state, no-script fallback, and a `beforeInteractive` hydration guard for extension-injected attributes.
+- **Works with your agent** — plain `SKILL.md` frontmatter; no proprietary plugin format.
+
+## 📦 Install
+
+No npm account, no publishing, no login — straight from this repo:
 
 ```bash
 npx github:samm329-ui/webgl-motion-skills                          # all known locations
@@ -34,18 +41,18 @@ npx github:samm329-ui/webgl-motion-skills --claude --cursor --gemini
 npx github:samm329-ui/webgl-motion-skills --target ./my-agent/skills
 ```
 
-Or install it as a global command:
+Or as a permanent command:
 
 ```bash
 npm install -g github:samm329-ui/webgl-motion-skills
 origami-hero-system --list
 ```
 
-Run `npx github:samm329-ui/webgl-motion-skills --help` for all options and `--list` to print every known directory. Restart the agent after installing.
+`--help` lists all options; `--list` prints every known directory. Restart your agent after installing.
 
-### Any harness
+## 🤖 Works everywhere
 
-The skill is **not tied to a specific tool**. It is just a folder containing `SKILL.md` with standard `name` / `description` frontmatter, so it works with any coding agent or harness that reads skills from a directory. The CLI has defaults for the common ones, and `--target <dir>` covers everything else:
+The skill is a folder containing `SKILL.md` with standard `name` / `description` frontmatter. It isn't tied to a specific tool — the CLI only supplies convenient defaults:
 
 | Harness | Default directory |
 |---|---|
@@ -61,29 +68,63 @@ The skill is **not tied to a specific tool**. It is just a folder containing `SK
 | Qoder | `~/.qoder/skills/` |
 | DeepSeek / T3 Code / WorkBuddy / anything else | `--target <their skills dir>` |
 
-Some tools use "rules" rather than skills and change conventions between versions. Check that tool's docs for its skills/rules directory and pass it with `--target`; the folder itself is portable.
+Some tools use "rules" rather than skills and change conventions between versions. Check that tool's docs and pass its folder with `--target` — the skill folder itself is portable.
 
-### Manual / without Node
-
-Copy `skills/origami-hero-system` into any harness's skills directory:
+Manual install, no Node required:
 
 ```bash
 git clone https://github.com/samm329-ui/webgl-motion-skills.git
 cp -R webgl-motion-skills/skills/origami-hero-system ~/.config/opencode/skills/
 ```
 
-Restart the agent/harness so it re-discovers the skill, then just ask for a variant — for example: *"Use `origami-hero-system` to build this hero with a teal crane artwork and a gold palette."*
+## 🧠 What's inside
 
-## Quick start with a new visual
+```
+webgl-motion-skills/
+├── skills/origami-hero-system/
+│   ├── SKILL.md                  # architecture, workflow, swap map, rules, QA
+│   └── templates/                # verbatim production reference
+│       ├── app/                  # 10 source files (hero, mandala, CSS, layout, page, header, footer)
+│       └── scripts/              # image → particles/mask/occluder + CDP screenshot
+├── docs/preview.png              # the composition this system produces
+├── install.ps1 / install.sh      # no-Node installers
+├── package.json / bin/cli.js     # npx installer
+├── LICENSE
+└── README.md
+```
 
-1. Drop your source image into the target project and point `SOURCE` at it in `templates/scripts/generate-particles.py`.
-2. Edit the single `EDIT THIS BLOCK` config: crop region, stage centre, scale, palette, isolate thresholds, density blobs, particle count.
-3. Run `python scripts/generate-particles.py`. It writes `*-particles.bin`, `*-mask.bin`, `*-occluder.png` and a preview PNG.
-4. Copy the `templates/app` files into the project and apply the visual swap map in `SKILL.md`.
-5. Verify at 390 / 768 / 1280 / 1600px with `scripts/cdp-screenshot.py`, then run the QA checklist in `SKILL.md`.
+No binary art assets are committed — the generator creates them from your source image.
 
-Requirements for the generated site: Node.js 20+, React 19, Next.js 16, Tailwind CSS v4; Python 3 with `numpy`, `Pillow`, `scipy` for the generator.
+## 🚀 Make a new visual in five steps
 
-## License
+1. Drop your artwork into the project and point `SOURCE` at it in `generate-particles.py`.
+2. Edit the single `EDIT THIS BLOCK` config: crop, stage centre, scale, palette, isolate thresholds, density blobs, particle count.
+3. Run `python scripts/generate-particles.py` → `*-particles.bin`, `*-mask.bin`, `*-occluder.png` and a preview.
+4. Copy `templates/app` into the project and apply the swap map in `SKILL.md`.
+5. Check 390 / 768 / 1280 / 1600px with the CDP helper and run the QA checklist in `SKILL.md`.
 
-MIT — see [LICENSE](LICENSE).
+Requirements: Node.js 20+, React 19, Next.js 16, Tailwind CSS v4; Python 3 with `numpy`, `Pillow`, `scipy` for generation.
+
+## 🎛 Swap map
+
+| Change | Where |
+|---|---|
+| Artwork | generator config + generated binaries |
+| Palette | `PALETTE` in generator, shader colour, `--cardinal*` CSS tokens |
+| Mandala motif | `RED` / `DEEP` / `LIGHT` / `BINARY` / `RINGS` in `binary-chakra.tsx` |
+| Device styling | `--screen-bg`, bezel border, `--phone-radius` |
+| Typography | fonts in `layout.tsx`, `--font-site` / `--font-display` |
+| Copy | `page.tsx`, `hero-text-reveal.tsx`, `site-header.tsx` |
+| Timing | `RINGS`, `GROUPS`, `ASSEMBLY_SECONDS`, `SETTLE_SECONDS` |
+
+## ✅ Quality bar
+
+`npm run build` and lint clean; no horizontal overflow at any width; no white rectangle on first paint; no seam between hero and next section; copy never overlaps the device; both CTAs fit at 390px; JS-disabled and reduced-motion paths show the finished state. The full checklist lives in `SKILL.md`.
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome — especially new presets, harness paths, visual variants and fixes. Keep changes focused, preserve the motion architecture, and add a preview if you add a new look.
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 samm329-ui. Use it, change it, ship it.
