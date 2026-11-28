@@ -28,7 +28,7 @@
   "author": "samm329-ui",
   "repository": {
     "type": "git",
-    "url": "https://github.com/samm329-ui/webgl-motion-skills.git"
+    "url": "git+https://github.com/samm329-ui/webgl-motion-skills.git"
   },
   "homepage": "https://github.com/samm329-ui/webgl-motion-skills#readme",
   "engines": {
