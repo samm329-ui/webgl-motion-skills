@@ -1,0 +1,1319 @@
+@import "tailwindcss";
+
+:root {
+  /* One warm paper white underpins the page, so the phone's soft edges dissolve
+     into the background instead of ending on a hard cut. */
+  --warm-paper: #faf8f6;
+  --background: var(--warm-paper);
+  --foreground: #252525;
+  --cardinal: #b83a3a;
+  --cardinal-dark: #8c1515;
+  --cool-grey: #5b5b5b;
+  --fog: #e7e5df;
+  --font-site: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-cardinal: var(--cardinal);
+  --color-cardinal-dark: var(--cardinal-dark);
+  --color-muted: var(--cool-grey);
+  --color-fog: var(--fog);
+  --font-sans: var(--font-site);
+  --font-serif: var(--font-display);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-site);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
+
+  a {
+    color: var(--cardinal);
+  }
+
+  ::selection {
+    background: var(--cardinal);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cardinal);
+    outline-offset: 4px;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 50;
+  transform: translateY(-160%);
+  padding: 12px 20px;
+  background: var(--cardinal);
+  color: #ffffff;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.btn {
+  display: inline-flex;
+  height: 3rem;
+  min-width: 11.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding-inline: 1.6rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+/* Primary: the site's cardinal gradient, an inset sheen and a matched soft
+   shadow make the pill read as a solid, tactile object. */
+.btn-fill {
+  background: linear-gradient(135deg, var(--cardinal) 0%, var(--cardinal-dark) 100%);
+  color: #ffffff;
+  box-shadow:
+    0 6px 16px -6px rgba(140, 21, 21, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-fill:hover {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--cardinal) 85%, white) 0%,
+    var(--cardinal) 100%
+  );
+  box-shadow:
+    0 10px 22px -8px rgba(140, 21, 21, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+/* Secondary: a quiet, gradient-tinted outline that warms up on hover. */
+.btn-line {
+  border: 1px solid rgba(184, 58, 58, 0.4);
+  background: linear-gradient(180deg, #ffffff 0%, #fdf8f7 100%);
+  color: var(--cardinal-dark);
+}
+
+.btn-line:hover {
+  border-color: var(--cardinal);
+  background: linear-gradient(
+    135deg,
+    rgba(184, 58, 58, 0.09) 0%,
+    rgba(184, 58, 58, 0.02) 100%
+  );
+  color: var(--cardinal);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.shell {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+@media (min-width: 640px) {
+  .shell {
+    padding-inline: 40px;
+  }
+}
+
+/* Navigation ------------------------------------------------------------ */
+
+.site-header {
+  background: var(--background);
+}
+
+.header-inner {
+  display: flex;
+  min-height: 68px;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 32px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 9px;
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.primary-nav a:not(.repo-link) {
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.primary-nav a:not(.repo-link):hover {
+  color: var(--cardinal);
+}
+
+.repo-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  color: var(--foreground);
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.repo-link:hover {
+  color: var(--cardinal);
+}
+
+/* Tablet and mobile only: the text links collapse into this menu button.
+   Hidden by default so desktop keeps the inline navigation unchanged. */
+.nav-toggle {
+  display: none;
+}
+
+/* Small editorial labels used only by the stacked mobile composition. */
+.project-index,
+.project-tagline {
+  display: none;
+}
+
+/* Hero ------------------------------------------------------------------ */
+
+/* Two-column hero. The art layer is a square stage for the chakra; the
+   particle sculpture is placed inside it so the head lands on the chakra's
+   centre and the body hangs below, exactly as in the reference composition. */
+.hero {
+  position: relative;
+  width: 100%;
+  height: clamp(640px, 48vw, 760px);
+  overflow: hidden;
+  background: var(--background);
+}
+
+/* A strong gradient bridge: solid page-warm at the bottom, fading out well
+   above the boundary. Genesis opens on the same warm value, so the two sections
+   meet with no white break or jump. */
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(96px, 16vh, 176px);
+  background: linear-gradient(
+    to top,
+    var(--warm-paper) 0%,
+    var(--warm-paper) 30%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.hero-shell {
+  width: 100%;
+  max-width: 1600px;
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+
+/* The device box matches the original art layer's square footprint and
+   position exactly; the screen and bezel extend downward from that box. */
+.hero-phone {
+  --art-width: clamp(440px, 46vw, 700px);
+  --phone-radius: clamp(30px, 3.6vw, 48px);
+  --screen-bg: #fdf7f7;
+  position: absolute;
+  right: calc(clamp(24px, 6vw, 120px) - 9px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: calc(var(--art-width) + 18px);
+  height: calc(var(--art-width) + 18px);
+  pointer-events: none;
+}
+
+/* A soft neutral drop shadow gives the device depth without any red glow. */
+.hero-phone__shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--phone-radius);
+  box-shadow:
+    0 18px 38px -20px rgba(30, 20, 20, 0.28),
+    0 48px 90px -32px rgba(30, 20, 20, 0.22);
+  /* No depth until the device has fully settled into place. */
+  opacity: 0;
+  animation: phone-shadow-in 600ms ease 3300ms forwards;
+  pointer-events: none;
+}
+
+@keyframes phone-shadow-in {
+  to { opacity: 1; }
+}
+
+/* No white rectangle on first paint — the card and its tint arrive only once
+   the frame has fully settled, together with the shadow and the warm halo. */
+.hero-phone__screen {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: 9px;
+  height: 1000px;
+  overflow: hidden;
+  border-radius: var(--phone-radius);
+  background-color: transparent;
+  animation: phone-card-in 700ms ease 3300ms forwards;
+}
+
+@keyframes phone-card-in {
+  to { background-color: #ffffff; }
+}
+
+/* The tint rides in with the card, never ahead of it. */
+.hero-phone__screen-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--screen-bg);
+  opacity: 0;
+  animation: phone-tint-in 700ms ease 3300ms forwards;
+  pointer-events: none;
+}
+
+@keyframes phone-tint-in {
+  to { opacity: 1; }
+}
+
+/* Square stage at the screen's full width — identical in size to the original
+   art layer, so the particle canvas is never scaled or stretched. */
+.hero-art__stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+/* The sculpture is already on screen; only the device outline arrives, wiped
+   from the left edge. The rounded clip keeps the wipe on the phone boundary. */
+.hero-phone__frame {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1000px;
+  z-index: 4;
+  border: 9px solid #5a1010;
+  border-radius: var(--phone-radius);
+  clip-path: inset(0 100% 0 0 round var(--phone-radius));
+  animation: phone-frame-reveal 1400ms cubic-bezier(0.22, 1, 0.36, 1) 1900ms forwards;
+}
+
+@keyframes phone-frame-reveal {
+  from { clip-path: inset(0 100% 0 0 round var(--phone-radius)); }
+  to { clip-path: inset(0 0 0 0 round var(--phone-radius)); }
+}
+
+.hero-phone__notch {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 0;
+  width: 28%;
+  max-width: 180px;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 0 0 14px 14px;
+  background: #0c0c0c;
+}
+
+/* A barely-there warm halo ties the phone's red bezel to the brand red in the
+   copy. It fades in with the settled device so the first paint stays a clean
+   white card, and it sits behind the screen rather than over it. */
+.hero-phone__glow {
+  position: absolute;
+  z-index: 0;
+  inset: -20%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(139, 26, 26, 0.07) 0%, transparent 70%);
+  opacity: 0;
+  animation: phone-shadow-in 600ms ease 3300ms forwards;
+  pointer-events: none;
+}
+
+/* Only the lower edge dissolves into the page. The left, right and top bezel
+   stay fully crisp — the device is the subject, not a shape to be blurred away.
+   The colour is the exact page background, so the overlay is invisible over
+   the page and only softens the phone where it overlaps. */
+.hero-phone__fade {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.hero-phone__fade--vertical {
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 72%,
+    var(--warm-paper) 100%
+  );
+}
+
+/* Chakra: a stack of independently turning vector rings. Each ring carries
+   its own duration and direction inline; only the shared keyframes live here.
+   The outer <g> deploys (JS-driven scale/opacity) while the inner <g> rotates
+   (CSS), so radial expansion and angular motion never share a transform. */
+.binary-chakra {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 0;
+}
+
+.chakra-deploy {
+  will-change: transform, opacity;
+}
+
+.chakra-ring {
+  animation-name: chakra-spin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+
+@keyframes chakra-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Fine markings appear only as their ring unfolds. Glyphs use a per-element
+   threshold so binary digits light up progressively around the circumference;
+   batched detail paths share the ring's threshold. */
+.chakra-glyph {
+  opacity: clamp(0, (var(--deploy, 0) - var(--d, 0)) * 5, 1);
+}
+
+.chakra-detail {
+  --d: var(--dd, 0.35);
+  --reveal: clamp(0, (var(--deploy, 0) - var(--d)) * 4, 1);
+  /* Multiply by the element's own base opacity so the original delicacy of
+     the drawing is preserved once the reveal completes. */
+  opacity: calc(var(--bo, 1) * var(--reveal));
+}
+
+/* Particle coordinates are normalised against the chakra stage itself, so the
+   canvas covers the whole stage and the sculpture aligns with the mechanism. */
+.hero-art__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+/* The chakra is a thin vector drawing, so its pale lines would otherwise be
+   visible through the gaps between particles. This white, silhouette-shaped
+   layer sits above the chakra and below the particle canvas to keep the
+   mechanism strictly behind the Buddha at every stage of its deployment. */
+.hero-art__occluder {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--screen-bg);
+  /* Hidden until the particle formation reveals it; see origami-hero.tsx. */
+  opacity: 0;
+  -webkit-mask-image: url("/origami-buddha-occluder.png");
+  mask-image: url("/origami-buddha-occluder.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  height: 100%;
+  max-width: 600px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Reveal state is written inline by the shared timeline; hint the compositor
+   so each group animates on the GPU without triggering layout. */
+.hero-reveal-item {
+  will-change: transform, opacity;
+}
+
+.hero-eyebrow {
+  color: var(--cardinal);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.hero-title {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  /* Kept just small enough for "Take control of the code" to hold one line
+     inside the 600px column, so the manual break gives two clean lines. */
+  font-size: clamp(2.5rem, 3.4vw, 3.15rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--foreground);
+  text-wrap: balance;
+}
+
+.hero-copy {
+  max-width: 30rem;
+  margin-top: 26px;
+  color: var(--cool-grey);
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+/* Content sections ------------------------------------------------------ */
+
+/* The sections below the hero share its arrival: they settle in after the
+   headline and phone have finished, with a gentle upward drift. */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: section-reveal 1200ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 2100ms) forwards;
+}
+
+.section-reveal--a { --reveal-delay: 2050ms; }
+.section-reveal--b { --reveal-delay: 2450ms; }
+
+@keyframes section-reveal {
+  to { opacity: 1; transform: none; }
+}
+
+.eyebrow {
+  color: var(--cardinal);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.section-lead {
+  max-width: 36rem;
+  margin-top: 14px;
+  color: var(--cool-grey);
+}
+
+.project-story {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 0;
+}
+
+.project-story__detail {
+  border-left: 1px solid var(--fog);
+  padding-left: 72px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* The two section headings get a left-to-right cardinal marker on hover: a
+   soft tinted rectangle with a crisp underline, sized to the text itself. */
+.section-title__marker {
+  position: relative;
+  display: inline-block;
+}
+
+.section-title__marker::after,
+.section-title__marker::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.section-title__marker::after {
+  height: 9px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--cardinal), var(--cardinal-dark));
+  opacity: 0.18;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+}
+
+.section-title__marker::before {
+  height: 2px;
+  background: var(--cardinal);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section-title__marker:hover::after {
+  transform: scaleX(1);
+  opacity: 0.18;
+}
+
+.section-title__marker:hover::before {
+  transform: scaleX(1);
+}
+
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 44px;
+}
+
+.principles-grid li {
+  position: relative;
+  border-top: 1px solid var(--fog);
+  padding: 24px 40px 0;
+}
+
+/* A red-tinted hairline across each card's top echoes the phone's bezel and
+   ties the cards into the same warm atmosphere. A pseudo-element is used so
+   the cards' left dividers are left untouched. */
+.principles-grid li::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(139, 26, 26, 0.2), transparent);
+  pointer-events: none;
+}
+
+.principles-grid li:first-child {
+  padding-left: 0;
+}
+
+.principles-grid li + li {
+  border-left: 1px solid var(--fog);
+}
+
+.principle-icon {
+  display: flex;
+  height: 32px;
+  align-items: center;
+  color: var(--cardinal);
+}
+
+.principles-grid h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.principles-grid p {
+  margin-top: 12px;
+  color: var(--cool-grey);
+  font-size: 0.9375rem;
+}
+
+/* Both content sections share a warm, almost-imperceptible wash so the three
+   parts of the page read as one atmosphere rather than stacked white boxes. */
+section[id] {
+  position: relative;
+  scroll-margin-top: 32px;
+  background: linear-gradient(135deg, #faf8f6, #fff9f8, #faf8f6);
+}
+
+/* A hairline of brand red threads the sections together — a shared heartbeat
+   rather than a divider. */
+section[id]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(139, 26, 26, 0.1), transparent);
+  pointer-events: none;
+}
+
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--cardinal-dark);
+}
+
+.footer-wave {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 55%;
+  pointer-events: none;
+}
+
+.site-footer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+  mix-blend-mode: overlay;
+  filter: contrast(175%) brightness(95%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 80px 80px;
+}
+
+@media (max-width: 1023px) {
+  .project-story {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .project-story__detail {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .principles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .principles-grid li,
+  .principles-grid li:first-child {
+    padding: 24px 0 0;
+  }
+
+  .principles-grid li + li {
+    border-left: 0;
+  }
+}
+
+/* Keep the headline clear of the sculpture on narrow desktop / tablet widths. */
+@media (min-width: 901px) and (max-width: 1199px) {
+  .hero-content {
+    max-width: 480px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 3.6vw, 3rem);
+  }
+}
+
+/* The base two-column hero only has room for a 600px copy column next to a
+   46vw device above ~1400px. Below that, scale both sides together so the
+   phone never crosses the headline at any desktop width. */
+@media (min-width: 901px) and (max-width: 1400px) {
+  .hero-phone {
+    --art-width: clamp(300px, 42vw, 620px);
+  }
+
+  .hero-content {
+    max-width: min(480px, 42vw);
+  }
+
+  .hero-title {
+    font-size: clamp(2.125rem, 3vw, 2.75rem);
+  }
+
+  .hero-copy {
+    font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .hero-actions .btn {
+    gap: 0.45rem;
+    padding-inline: 1rem;
+    font-size: 0.8125rem;
+  }
+
+}
+
+/* Desktop: only two fixes. End the 1000px screen and bezel at the artwork
+   square so no bare bars hang below it, and drop the shadow that read as a
+   hard bottom edge. Sides, top and the original bottom gradient stay as-is. */
+@media (min-width: 901px) {
+  .hero-phone__screen {
+    height: calc(100% - 9px);
+  }
+
+  .hero-phone__frame {
+    height: 100%;
+  }
+
+  .hero-phone__shadow {
+    display: none;
+  }
+}
+
+/* Below this width the two columns would collide, so the chakra stage drops
+   underneath the copy and keeps its square aspect ratio. */
+@media (max-width: 900px) {
+  .hero {
+    display: flex;
+    height: auto;
+    flex-direction: column;
+  }
+
+  /* The desktop bottom bridge would wash over the buttons now that the copy
+     sits at the bottom of the stacked hero. The phone has its own fades. */
+  .hero::after {
+    display: none;
+  }
+
+  /* The phone is first in the DOM already; this module used to push it after
+     the copy with order:2. -1 guarantees it stays above the text when stacked,
+     on desktop the two-column layout is untouched. */
+  .hero-phone {
+    --art-width: min(calc(100% - 18px), 620px);
+    --phone-radius: 34px;
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    order: -1;
+    width: calc(var(--art-width) + 18px);
+    /* Derive height from the resolved width: reusing --art-width here would
+       resolve its 100% against the auto-height flex parent and collapse to 0. */
+    height: auto;
+    aspect-ratio: 1;
+    /* The screen and frame are 1000px tall by design on desktop. On stacked
+       layouts clip them to the square stage so their red bezel does not run
+       down beside the copy; the four-edge fades hide the clipped boundary. */
+    overflow: hidden;
+    margin-inline: auto;
+    margin-bottom: 24px;
+  }
+
+  .hero-shell {
+    position: relative;
+    order: 1;
+  }
+
+  /* A quiet bridge lets the lower edge of the device dissolve into the copy
+     instead of ending at a hard boundary above the headline. */
+  .hero-shell::before {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    top: -56px;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: linear-gradient(to bottom, transparent, var(--warm-paper));
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: none;
+    padding-top: 12px;
+    padding-bottom: 8px;
+  }
+
+  .hero-content .hero-title {
+    margin-top: 12px;
+  }
+
+  .hero-content .hero-copy {
+    margin-top: 16px;
+  }
+
+  .hero-content .hero-actions {
+    margin-top: 24px;
+  }
+
+  /* Four-edge dissolve. var(--warm-paper) is the exact body and hero
+     background, so the overlay is invisible over the page and only softens
+     the device edges. Stacked with the horizontal layer below, it fades all
+     four sides without a single visible seam. */
+  .hero-phone__fade--vertical {
+    background: linear-gradient(
+      to bottom,
+      var(--warm-paper) 0%,
+      transparent 16%,
+      transparent 72%,
+      var(--warm-paper) 100%
+    );
+  }
+
+  .hero-phone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    background: linear-gradient(
+      to right,
+      var(--warm-paper) 0%,
+      transparent 16%,
+      transparent 84%,
+      var(--warm-paper) 100%
+    );
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 6vw, 3rem);
+  }
+
+  /* Pills keep their own content width instead of stretching to fill the row. */
+  .hero-actions .btn {
+    min-width: 0;
+    flex: 0 0 auto;
+  }
+
+  /* Inline navigation becomes a hamburger menu on tablet and mobile. */
+  .site-header {
+    background: color-mix(in srgb, var(--warm-paper) 90%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .header-inner {
+    position: relative;
+  }
+
+  .primary-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 20px;
+    z-index: 20;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    border: 1px solid var(--fog);
+    border-radius: 14px;
+    background: var(--warm-paper);
+    box-shadow: 0 12px 30px -12px rgba(30, 20, 20, 0.25);
+  }
+
+  .primary-nav--open {
+    display: flex;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 0;
+    background: transparent;
+    color: var(--foreground);
+    cursor: pointer;
+  }
+
+  .nav-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 180ms ease;
+  }
+
+  /* The three bars fold into a close mark when the menu is open. */
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0.4);
+  }
+
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .header-inner {
+    min-height: 60px;
+    padding-inline: 20px;
+  }
+
+  .brand {
+    font-size: 9px;
+    gap: 6px;
+    letter-spacing: 0.08em;
+  }
+
+  .primary-nav {
+    gap: 14px;
+    font-size: 11px;
+  }
+
+  .nav-secondary {
+    display: none;
+  }
+
+  /* A single, deliberately composed headline: controlled size, tracking and
+     line height. The authored breaks stay, but the text now reads as one unit. */
+  .hero-title {
+    font-size: clamp(2.125rem, 8.7vw, 2.375rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .hero-copy,
+  .section-lead {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 6.5vw, 1.875rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .hero-shell {
+    padding-inline: 20px;
+  }
+
+  /* Genesis becomes one editorial project panel: identity, then detail,
+     separated by a hairline instead of two loose paragraphs. */
+  .project-story {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 20px;
+    border: 1px solid var(--fog);
+    border-radius: 16px;
+    background: linear-gradient(150deg, #fffdfc 0%, var(--warm-paper) 100%);
+  }
+
+  .project-story > div:first-child {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--fog);
+  }
+
+  .project-story__detail {
+    padding-top: 18px;
+  }
+
+  .project-index {
+    display: block;
+    margin-top: 12px;
+    color: var(--cardinal);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+  }
+
+  .project-tagline {
+    display: block;
+    margin-top: 8px;
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .project-story .repo-link {
+    margin-top: 18px;
+  }
+
+  /* Three compact horizontal feature rows: icon, title and copy on one line
+     each, separated by fine rules rather than generic stacked cards. */
+  .principles-grid {
+    margin-top: 28px;
+    padding-bottom: 0;
+    border-top: 1px solid var(--fog);
+  }
+
+  .principles-grid li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    grid-template-areas:
+      "icon title"
+      "icon desc";
+    column-gap: 14px;
+    row-gap: 0;
+    align-items: center;
+    padding: 16px 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--fog);
+  }
+
+  .principles-grid li::before {
+    display: none;
+  }
+
+  .principle-icon {
+    grid-area: icon;
+    height: auto;
+    align-self: center;
+  }
+
+  .principles-grid h3 {
+    grid-area: title;
+    font-size: 1rem;
+  }
+
+  .principles-grid p {
+    grid-area: desc;
+    margin-top: 2px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .site-footer .shell {
+    min-height: 112px;
+    padding-block: 22px;
+    gap: 16px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 479px) {
+  .primary-nav .repo-link span {
+    display: none;
+  }
+
+  /* Keep both pills on one row on the narrowest phones. */
+  .hero-actions {
+    gap: 8px;
+  }
+
+  .hero-actions .btn {
+    gap: 0.4rem;
+    padding-inline: 0.9rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Tablet is its own composition: balanced two-column hero and content blocks
+   with more breathing room, rather than the phone-first stacked mobile view. */
+@media (min-width: 700px) and (max-width: 900px) {
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 24px;
+    min-height: 600px;
+    padding-inline: 32px;
+  }
+
+  /* Restore the original bottom-only bridge. No side or top gradients here;
+     sides stay crisp exactly like desktop. */
+  .hero::after {
+    display: block;
+  }
+
+  .hero-phone::after {
+    display: none;
+  }
+
+  .hero-phone__fade--vertical {
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 72%,
+      var(--warm-paper) 100%
+    );
+  }
+
+  .hero-phone {
+    order: 0;
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .hero-shell {
+    order: 0;
+    padding-inline: 0;
+  }
+
+  .hero-shell::before {
+    display: none;
+  }
+
+  .hero-content {
+    padding: 32px 0;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 4.4vw, 2.5rem);
+    line-height: 1.12;
+  }
+
+  .hero-copy {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .hero-actions .btn {
+    gap: 0.45rem;
+    padding-inline: 1rem;
+    font-size: 0.8125rem;
+  }
+
+  .project-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding: 28px;
+  }
+
+  .project-story > div:first-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .project-story__detail {
+    padding-top: 0;
+  }
+
+  .principles-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 28px;
+  }
+}
+
+/* Once the shared reveal has finished, drop the promotion hints so the
+   compositor layers can be released. The chakra's continuous CSS rotation
+   keeps its own hint and is unaffected. */
+.hero-settled .hero-reveal-item,
+.hero-settled .nav-reveal-item,
+.hero-settled .chakra-deploy {
+  will-change: auto;
+}
+
+/* The mechanism holds still for people who prefer reduced motion; the
+   sculpture already respects the same preference in its own component. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .chakra-ring {
+    animation: none !important;
+  }
+
+  .hero-phone__frame,
+  .hero-phone__screen-fill,
+  .hero-phone__screen {
+    animation: none;
+  }
+
+  .hero-phone__frame {
+    clip-path: none;
+  }
+
+  .hero-phone__screen {
+    background-color: #ffffff;
+  }
+
+  .hero-phone__screen-fill {
+    opacity: 1;
+  }
+
+  .hero-phone__shadow,
+  .hero-phone__glow {
+    animation: none;
+    opacity: 1;
+  }
+
+  .section-reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .section-title__marker::before,
+  .section-title__marker::after {
+    transition: none;
+  }
+
+  .hero-reveal-item,
+  .nav-reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
