@@ -24,25 +24,25 @@ No binary assets are committed. The generator produces them from your source ima
 
 ## Install
 
-### npm / npx (recommended)
+### npx from GitHub (recommended — no npm account needed)
 
-No global install needed — one terminal command:
+One terminal command, straight from this repository:
 
 ```bash
-npx origami-hero-system                     # all detected harnesses
-npx origami-hero-system --claude            # Claude Code only
-npx origami-hero-system --opencode --codex  # OpenCode and Codex CLI
-npx origami-hero-system --target ./my-agent/skills
+npx github:samm329-ui/webgl-motion-skills                     # all detected harnesses
+npx github:samm329-ui/webgl-motion-skills --claude            # Claude Code only
+npx github:samm329-ui/webgl-motion-skills --opencode --codex  # OpenCode and Codex CLI
+npx github:samm329-ui/webgl-motion-skills --target ./my-agent/skills
 ```
 
-Or install globally and use the `origami-hero-system` command directly:
+Or install it as a global command:
 
 ```bash
-npm install -g origami-hero-system
+npm install -g github:samm329-ui/webgl-motion-skills
 origami-hero-system --list
 ```
 
-Run `npx origami-hero-system --help` for all options. The CLI copies the skill folder into each harness's skills directory; restart the agent afterwards.
+Run `npx github:samm329-ui/webgl-motion-skills --help` for all options. The CLI copies the skill folder into each harness's skills directory; restart the agent afterwards.
 
 ### Manual / without Node
 
