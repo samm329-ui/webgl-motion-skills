@@ -29,9 +29,8 @@ No binary assets are committed. The generator produces them from your source ima
 One terminal command, straight from this repository:
 
 ```bash
-npx github:samm329-ui/webgl-motion-skills                     # all detected harnesses
-npx github:samm329-ui/webgl-motion-skills --claude            # Claude Code only
-npx github:samm329-ui/webgl-motion-skills --opencode --codex  # OpenCode and Codex CLI
+npx github:samm329-ui/webgl-motion-skills                          # all known locations
+npx github:samm329-ui/webgl-motion-skills --claude --cursor --gemini
 npx github:samm329-ui/webgl-motion-skills --target ./my-agent/skills
 ```
 
@@ -42,34 +41,31 @@ npm install -g github:samm329-ui/webgl-motion-skills
 origami-hero-system --list
 ```
 
-Run `npx github:samm329-ui/webgl-motion-skills --help` for all options. The CLI copies the skill folder into each harness's skills directory; restart the agent afterwards.
+Run `npx github:samm329-ui/webgl-motion-skills --help` for all options and `--list` to print every known directory. Restart the agent after installing.
 
-### Manual / without Node
+### Any harness
 
-The skill is a plain folder containing `SKILL.md` with standard `name` / `description` frontmatter, so it works with any coding agent or harness that discovers skills from a directory. Copy `skills/origami-hero-system` into that harness's skills directory.
+The skill is **not tied to a specific tool**. It is just a folder containing `SKILL.md` with standard `name` / `description` frontmatter, so it works with any coding agent or harness that reads skills from a directory. The CLI has defaults for the common ones, and `--target <dir>` covers everything else:
 
-| Harness | Skills directory |
+| Harness | Default directory |
 |---|---|
 | OpenCode | `~/.config/opencode/skills/` |
 | Claude Code | `~/.claude/skills/` |
 | Codex CLI | `~/.codex/skills/` |
-| Antigravity / other | that harness's skills directory |
+| Cursor | `~/.cursor/skills/` |
+| Gemini CLI | `~/.gemini/skills/` |
+| Qwen Code | `~/.qwen/skills/` |
+| Antigravity | `~/.antigravity/skills/` |
+| Windsurf | `~/.windsurf/skills/` |
+| Cline | `~/.cline/skills/` |
+| Qoder | `~/.qoder/skills/` |
+| DeepSeek / T3 Code / WorkBuddy / anything else | `--target <their skills dir>` |
 
-Using the scripts (copies to all three detected directories by default):
+Some tools use "rules" rather than skills and change conventions between versions. Check that tool's docs for its skills/rules directory and pass it with `--target`; the folder itself is portable.
 
-```powershell
-# Windows
-.\install.ps1                 # all harnesses
-.\install.ps1 -Harness OpenCode
-```
+### Manual / without Node
 
-```bash
-# macOS / Linux
-./install.sh                  # all harnesses
-./install.sh claude
-```
-
-Or manually:
+Copy `skills/origami-hero-system` into any harness's skills directory:
 
 ```bash
 git clone https://github.com/samm329-ui/webgl-motion-skills.git

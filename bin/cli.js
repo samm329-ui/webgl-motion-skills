@@ -9,10 +9,19 @@ const SKILL_NAME = "origami-hero-system";
 const PACKAGE_ROOT = path.resolve(__dirname, "..");
 const SOURCE = path.join(PACKAGE_ROOT, "skills", SKILL_NAME);
 
+// Default install locations. These are conventions, not requirements: any
+// harness can be targeted with --target <dir>.
 const HARNESS_DIRS = {
   opencode: path.join(os.homedir(), ".config", "opencode", "skills"),
   claude: path.join(os.homedir(), ".claude", "skills"),
   codex: path.join(os.homedir(), ".codex", "skills"),
+  cursor: path.join(os.homedir(), ".cursor", "skills"),
+  gemini: path.join(os.homedir(), ".gemini", "skills"),
+  qwen: path.join(os.homedir(), ".qwen", "skills"),
+  antigravity: path.join(os.homedir(), ".antigravity", "skills"),
+  windsurf: path.join(os.homedir(), ".windsurf", "skills"),
+  cline: path.join(os.homedir(), ".cline", "skills"),
+  qoder: path.join(os.homedir(), ".qoder", "skills"),
 };
 
 function help() {
@@ -23,18 +32,16 @@ Usage:
   origami-hero-system [options]        (after npm i -g origami-hero-system)
 
 Options:
-  --all             Install to every detected harness (default)
-  --opencode        Install to ~/.config/opencode/skills
-  --claude          Install to ~/.claude/skills
-  --codex           Install to ~/.codex/skills
-  --target <dir>    Install to a custom skills directory
-  --list            Print the detected directories without copying
+  --all             Install to every known harness directory (default)
+  --<harness>       Install to one or more: ${Object.keys(HARNESS_DIRS).join(", ")}
+  --target <dir>    Install to any other harness's skills directory
+  --list            Print all known directories without copying
   -h, --help        Show this help
 
 Examples:
-  npx origami-hero-system
-  npx origami-hero-system --claude --codex
-  npx origami-hero-system --target ./my-agent/skills
+  npx github:samm329-ui/webgl-motion-skills
+  npx github:samm329-ui/webgl-motion-skills --claude --cursor --gemini
+  npx github:samm329-ui/webgl-motion-skills --target ./my-agent/skills
 `);
 }
 
@@ -54,17 +61,16 @@ function parse(argv) {
       case "--all":
         opts.harnesses.push(...Object.keys(HARNESS_DIRS));
         break;
-      case "--opencode":
-      case "--claude":
-      case "--codex":
-        opts.harnesses.push(arg.slice(2));
-        break;
       case "--target":
         opts.target = argv[++i];
         if (!opts.target) throw new Error("--target needs a directory path");
         break;
       default:
-        throw new Error(`Unknown option: ${arg} (try --help)`);
+        if (arg.startsWith("--") && HARNESS_DIRS[arg.slice(2)]) {
+          opts.harnesses.push(arg.slice(2));
+        } else {
+          throw new Error(`Unknown option: ${arg} (try --help)`);
+        }
     }
   }
 
